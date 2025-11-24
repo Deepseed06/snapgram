@@ -158,7 +158,7 @@ export async function createPost(post: INewPost) {
     return newPost;
   } catch (error) {
     console.log(error);
-  }
+  } 
 }
 
 // ============================== UPLOAD FILE
@@ -179,22 +179,17 @@ export async function uploadFile(file: File) {
 // ============================== GET FILE URL
 export function getFilePreview(fileId: string) {
   try {
-    const fileUrl = storage.getFilePreview(
+    const fileUrl = storage.getFileView(
       appwriteConfig.storageId,
-      fileId,
-      2000,
-      2000,
-      "top",
-      100
+      fileId
     );
-
-    if (!fileUrl) throw Error;
 
     return fileUrl;
   } catch (error) {
     console.log(error);
   }
 }
+
 
 // ============================== DELETE FILE
 export async function deleteFile(fileId: string) {
